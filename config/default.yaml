@@ -1,0 +1,53 @@
+# Sequential Data Synthesis Pipeline Configuration
+# ================================================
+# This file configures the end-to-end pipeline for generating
+# synthetic sequential (timeseries) data using SDV's PARSynthesizer.
+
+data:
+  # Use an SDV demo dataset (set to null and use csv_path for custom data)
+  dataset_name: "nasdaq100_2019"
+
+  # For custom data, uncomment and set these:
+  # csv_path: "data/my_sequential_data.csv"
+  # metadata_json: "config/metadata.json"
+  # sequence_key: "entity_id"
+  # sequence_index: "timestamp"
+  # sort_by:
+  #   - "entity_id"
+  #   - "timestamp"
+
+synthesis:
+  # Columns that remain constant within each sequence
+  # (e.g., entity attributes that don't change over time)
+  context_columns: null
+
+  # Number of training epochs for the PAR model
+  epochs: 128
+
+  # Split long sequences into segments of this size (null = no splitting)
+  segment_size: null
+
+  # Number of candidate samples before selecting best (higher = better quality, slower)
+  sample_size: 1
+
+  # Number of synthetic sequences to generate
+  num_sequences: 5
+
+  # Fixed length for generated sequences (null = variable length from model)
+  sequence_length: null
+
+  # Use GPU if available
+  cuda: true
+
+  # Print training progress
+  verbose: false
+
+output:
+  # Directory for output files
+  output_dir: "output"
+
+  # Save the generated synthetic data as CSV
+  save_synthetic: true
+
+  # Save the fitted model for later reuse
+  save_model: false
